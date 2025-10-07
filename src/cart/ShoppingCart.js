@@ -54,7 +54,6 @@ class ShoppingCart {
     log = () => {
         this.mapProductCodeToItem()
         this.computeTotal()
-        // console.log(this.cartItems.sort());
         console.table(this.cartDisplayContents);
         console.log(`promocode used:`,this.promoCode || 'none');
         console.log(`first month total:`, this.total);
@@ -71,7 +70,7 @@ class ShoppingCart {
             return productsAndVariants.filter(j => j.productCode === pCode)[0]
         });
         this.cartDisplayContents = mapped.map( i => {
-            return { "product name": i.productName, "price": i.price}
+            return { "product in cart": i.productName, "price": i.price}
         })
         this.mapppedCartItems = mapped
     };
